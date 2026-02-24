@@ -1,0 +1,190 @@
+{
+  "schemaVersion": "1.0.0",
+  "projectStateVersion": 5,
+  "summary": "Women-only ride-hailing app with passenger and driver roles, manual location entry with predefined areas, distance-based fares for bike/scooty/car, booking request system where drivers accept rides, basic driver registration with manual document upload (no AI analysis), and ride history tracking",
+  "architectural_notes": [
+    "Dual user roles: passengers and drivers (women-only platform)",
+    "Manual location entry system with predefined areas instead of GPS/maps",
+    "Distance-based fare calculation with different rates per vehicle type",
+    "Booking request flow: passenger creates request, driver accepts",
+    "Basic driver verification with manual document upload (no AI analysis in first version)",
+    "Internet Identity authentication for all users"
+  ],
+  "known_issues": [
+    "No real-time GPS tracking or live location services",
+    "No in-app messaging system in first version",
+    "AI document analysis excluded from initial build",
+    "Manual admin review needed for driver verification"
+  ],
+  "isFixRequest": false,
+  "existing_features": [
+    {
+      "id": "feature-implement-dual-user-authentication-system-where-users-can-register-and-login-as-either-passengers-or-drivers-using-internet-identity-with-role-selection-during-registration",
+      "title": "Implement dual user authentication system where users can register and login as either passengers or drivers using Internet Identity, with role selection during registration",
+      "reqIds": [
+        "REQ-1"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-create-predefined-area-selection-system-with-at-least-10-major-areas-neighborhoods-allowing-passengers-to-manually-select-or-enter-pickup-and-dropoff-locations-from-these-predefined-options",
+      "title": "Create predefined area selection system with at least 10 major areas/neighborhoods, allowing passengers to manually select or enter pickup and dropoff locations from these predefined options",
+      "reqIds": [
+        "REQ-2"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-create-passenger-booking-flow-where-passengers-can-select-pickup-dropoff-locations-choose-vehicle-type-view-calculated-fare-and-submit-ride-booking-requests-that-are-stored-and-visible-to-available-drivers",
+      "title": "Create passenger booking flow where passengers can select pickup/dropoff locations, choose vehicle type, view calculated fare, and submit ride booking requests that are stored and visible to available drivers",
+      "reqIds": [
+        "REQ-4"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-create-driver-registration-form-with-basic-fields-name-phone-number-vehicle-type-vehicle-registration-number-and-manual-document-upload-fields-for-aadhar-card-and-driver-s-license-images-storing-uploaded-documents-for-future-manual-admin-review",
+      "title": "Create driver registration form with basic fields (name, phone number, vehicle type, vehicle registration number) and manual document upload fields for Aadhar card and driver's license images, storing uploaded documents for future manual admin review",
+      "reqIds": [
+        "REQ-5"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-implement-driver-dashboard-showing-pending-ride-requests-with-pickup-dropoff-locations-passenger-name-fare-amount-and-vehicle-type-filter-allowing-drivers-to-accept-ride-requests-that-match-their-vehicle-type",
+      "title": "Implement driver dashboard showing pending ride requests with pickup/dropoff locations, passenger name, fare amount, and vehicle type filter, allowing drivers to accept ride requests that match their vehicle type",
+      "reqIds": [
+        "REQ-6"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-create-driver-availability-toggle-feature-allowing-drivers-to-set-themselves-as-available-or-unavailable-where-only-available-drivers-see-pending-ride-requests",
+      "title": "Create driver availability toggle feature allowing drivers to set themselves as available or unavailable, where only available drivers see pending ride requests",
+      "reqIds": [
+        "REQ-7"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-implement-ride-history-feature-for-passengers-showing-past-rides-with-date-pickup-dropoff-locations-driver-name-vehicle-type-fare-paid-and-ride-status",
+      "title": "Implement ride history feature for passengers showing past rides with date, pickup/dropoff locations, driver name, vehicle type, fare paid, and ride status",
+      "reqIds": [
+        "REQ-8"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-implement-ride-history-feature-for-drivers-showing-completed-rides-with-date-pickup-dropoff-locations-passenger-name-vehicle-type-fare-earned-and-ride-status",
+      "title": "Implement ride history feature for drivers showing completed rides with date, pickup/dropoff locations, passenger name, vehicle type, fare earned, and ride status",
+      "reqIds": [
+        "REQ-9"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-create-rating-system-allowing-passengers-to-rate-drivers-on-a-1-5-star-scale-after-ride-completion-storing-ratings-with-the-driver-profile-and-displaying-average-rating-on-driver-profiles",
+      "title": "Create rating system allowing passengers to rate drivers on a 1-5 star scale after ride completion, storing ratings with the driver profile and displaying average rating on driver profiles",
+      "reqIds": [
+        "REQ-10"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-create-rating-system-allowing-drivers-to-rate-passengers-on-a-1-5-star-scale-after-ride-completion-storing-ratings-with-the-passenger-profile-and-displaying-average-rating-on-passenger-profiles",
+      "title": "Create rating system allowing drivers to rate passengers on a 1-5 star scale after ride completion, storing ratings with the passenger profile and displaying average rating on passenger profiles",
+      "reqIds": [
+        "REQ-11"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-create-passenger-dashboard-showing-active-ride-status-with-driver-details-name-vehicle-type-vehicle-number-rating-once-a-driver-accepts-the-booking-request",
+      "title": "Create passenger dashboard showing active ride status with driver details (name, vehicle type, vehicle number, rating) once a driver accepts the booking request",
+      "reqIds": [
+        "REQ-12"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-implement-basic-driver-profile-page-showing-driver-name-vehicle-type-vehicle-registration-number-average-rating-total-completed-rides-and-verification-status",
+      "title": "Implement basic driver profile page showing driver name, vehicle type, vehicle registration number, average rating, total completed rides, and verification status",
+      "reqIds": [
+        "REQ-13"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-implement-basic-passenger-profile-page-showing-passenger-name-average-rating-and-total-completed-rides",
+      "title": "Implement basic passenger profile page showing passenger name, average rating, and total completed rides",
+      "reqIds": [
+        "REQ-14"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-design-a-cohesive-visual-theme-for-the-application-using-warm-trustworthy-colors-such-as-teal-coral-or-soft-purple-tones-with-clean-typography-and-card-based-layouts-that-emphasize-safety-professionalism-and-ease-of-use-for-a-women-focused-ride-hailing-platform",
+      "title": "Design a cohesive visual theme for the application using warm, trustworthy colors (such as teal, coral, or soft purple tones) with clean typography and card-based layouts that emphasize safety, professionalism, and ease of use for a women-focused ride-hailing platform",
+      "reqIds": [
+        "REQ-15"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-implement-distance-based-fare-calculation-system-with-three-vehicle-types-bike-scooty-car-where-each-type-has-different-per-kilometer-rates-organized-in-distance-tiers-0-5km-5-10km-10-20km-20km",
+      "title": "Implement distance-based fare calculation system with three vehicle types (bike, scooty, car) where each type has different per-kilometer rates organized in distance tiers (0-5km, 5-10km, 10-20km, 20km+)",
+      "reqIds": [
+        "REQ-3"
+      ],
+      "version": 1
+    }
+  ],
+  "new_feature_requests": [
+    {
+      "id": "AR-1",
+      "summary": "Passenger role with location selection and ride booking",
+      "reqIds": [],
+      "status": "pending"
+    },
+    {
+      "id": "AR-2",
+      "summary": "Driver role with vehicle type selection and ride acceptance",
+      "reqIds": [],
+      "status": "pending"
+    },
+    {
+      "id": "AR-3",
+      "summary": "Distance-based fare calculation for bike/scooty/car",
+      "reqIds": [],
+      "status": "pending"
+    },
+    {
+      "id": "AR-4",
+      "summary": "Basic driver registration with manual document upload",
+      "reqIds": [],
+      "status": "pending"
+    },
+    {
+      "id": "AR-5",
+      "summary": "Ride history tracking for passengers and drivers",
+      "reqIds": [],
+      "status": "pending"
+    },
+    {
+      "id": "AR-6",
+      "summary": "Rating system for drivers and passengers",
+      "reqIds": [],
+      "status": "pending"
+    },
+    {
+      "id": "AR-7",
+      "summary": "Predefined area selection for pickup/dropoff",
+      "reqIds": [],
+      "status": "pending"
+    }
+  ],
+  "gameProjectType": "none",
+  "projectName": "RideShare Women",
+  "clarification_mode": "instant",
+  "clarification_rounds": 0
+}

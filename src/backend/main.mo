@@ -1,0 +1,45 @@
+import Map "mo:core/Map";
+import Principal "mo:core/Principal";
+import Runtime "mo:core/Runtime";
+import MixinAuthorization "authorization/MixinAuthorization";
+import AccessControl "authorization/access-control";
+import MixinStorage "blob-storage/Mixin";
+import UserApproval "user-approval/approval";
+
+actor {
+    let accessControlState = AccessControl.initState();
+    include MixinAuthorization(accessControlState);
+    include MixinStorage();
+
+    let approvalState = UserApproval.initState(accessControlState);
+
+    // User profile type
+    public type UserProfile = {
+        name : Text;
+    };
+
+    // Storage for user profiles
+    let userProfiles = Map.empty<Principal, UserProfile>();
+
+    public query ({ caller }) func isCallerApproved() : async Bool {
+        AccessControl.hasPermission(accessControlState, caller, #admin) or UserApproval.isApproved(approvalState, caller);
+    };
+
+    public shared ({ caller }) func requestApproval() : async () {
+        UserApproval.requestApproval(approvalState, caller);
+    };
+
+    public shared ({ caller }) func setApproval(user : Principal, status : UserApproval.ApprovalStatus) : async () {
+        if (not (AccessControl.hasPermission(accessControlState, caller, #admin))) {
+            Runtime.trap("Unauthorized: Only admins can perform this action");
+        };
+        UserApproval.setApproval(approvalState, user, status);
+    };
+
+    public query ({ caller }) func listApprovals() : async [UserApproval.UserApprovalInfo] {
+        if (not (AccessControl.hasPermission(accessControlState, caller, #admin))) {
+            Runtime.trap("Unauthorized: Only admins can perform this action");
+        };
+        UserApproval.listApprovals(approvalState);
+    };
+};

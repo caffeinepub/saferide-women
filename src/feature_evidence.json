@@ -1,0 +1,26 @@
+{
+  "kind": "feature_evidence_report",
+  "features": [
+    {
+      "featureId": "feature-implement-distance-based-fare-calculation-system-with-three-vehicle-types-bike-scooty-car-where-each-type-has-different-per-kilometer-rates-organized-in-distance-tiers-0-5km-5-10km-10-20km-20km",
+      "featureTitle": "Implement distance-based fare calculation system with three vehicle types (bike, scooty, car) where each type has different per-kilometer rates organized in distance tiers (0-5km, 5-10km, 10-20km, 20km+)",
+      "files": [
+        "frontend/src/components/AdminDriverReview.tsx"
+      ],
+      "components": [
+        "authorization@4.0.0",
+        "blob-storage@4.0.0",
+        "user-approval@3.0.0",
+        "core-infrastructure@1.0.2",
+        "shadcn-ui@1.0.0",
+        "build-template-react@1.0.0",
+        "initial-app@1.0.0",
+        "github-export-icp-cli@1.0.0"
+      ],
+      "testIds": [
+        "REQ-3"
+      ],
+      "confidence": "high"
+    }
+  ]
+}

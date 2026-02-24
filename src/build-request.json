@@ -1,0 +1,33 @@
+{
+  "kind": "build_request",
+  "title": "Build complete women-only ride-hailing application with dual-role system",
+  "projectName": "SafeRide Women",
+  "priority": "normal",
+  "requirements": [],
+  "constraints": [
+    "Use single-actor Motoko architecture in backend/main.mo",
+    "Do not modify frontend/src/hooks/useInternetIdentity.ts or frontend/src/hooks/useInternetIdentity.tsx",
+    "Do not modify frontend/src/hooks/useActor.ts",
+    "Do not modify frontend/src/main.tsx",
+    "Do not modify frontend/src/components/ui directory",
+    "Use React with TypeScript and Tailwind CSS for frontend",
+    "Do not implement real-time GPS tracking or live location services",
+    "Do not implement in-app messaging system",
+    "Do not implement AI document analysis for driver verification",
+    "Store uploaded documents for manual admin review only"
+  ],
+  "nonGoals": [
+    "Real-time GPS tracking",
+    "Live location services",
+    "In-app messaging between passengers and drivers",
+    "AI-powered document verification",
+    "Automatic driver approval system",
+    "Payment processing integration",
+    "Push notifications",
+    "WebSocket-based real-time updates"
+  ],
+  "imageRequirements": {
+    "required": [],
+    "edits": []
+  }
+}

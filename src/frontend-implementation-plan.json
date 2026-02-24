@@ -1,0 +1,384 @@
+{
+  "kind": "implementation_plan",
+  "version": "1.0",
+  "title": "SafeRide Women - Women-Only Ride-Hailing Frontend Implementation",
+  "requirements": [
+    {
+      "id": "REQ-1",
+      "summary": "Implement dual-role user profile system with passenger and driver roles",
+      "acceptanceCriteria": [
+        "Users can select their role (passenger or driver) during initial profile setup",
+        "Users can view and update their profile information",
+        "Driver profiles include additional fields for vehicle information",
+        "Profile data is persisted and retrieved correctly"
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/src/types/user.ts",
+          "operation": "create",
+          "description": "Define TypeScript types for UserProfile including roleType (passenger/driver), personal details, and vehicle information for drivers. Use the authorization component's UserProfile structure as a base."
+        },
+        {
+          "path": "frontend/src/hooks/useUserProfile.ts",
+          "operation": "create",
+          "description": "Create custom hooks for profile management: useGetCallerUserProfile, useSaveCallerUserProfile. Implement proper loading states to prevent profile setup modal flash as per authorization component guidelines. Verify the component's usage instructions before implementing."
+        },
+        {
+          "path": "frontend/src/components/ProfileSetupModal.tsx",
+          "operation": "create",
+          "description": "Create modal component for initial profile setup that collects name, role selection (passenger/driver), and additional driver details (vehicle type, license plate, vehicle color). Show only when user is authenticated and has no profile."
+        },
+        {
+          "path": "frontend/src/components/ProfileView.tsx",
+          "operation": "create",
+          "description": "Create component to display user profile information with role-specific fields. Allow users to edit their own profile data."
+        }
+      ]
+    },
+    {
+      "id": "REQ-2",
+      "summary": "Implement driver approval workflow with document upload for manual admin review",
+      "acceptanceCriteria": [
+        "Drivers can upload required verification documents (license, vehicle registration)",
+        "Uploaded documents are stored as file references for admin review",
+        "Drivers can see their approval status (pending/approved/rejected)",
+        "Only approved drivers can access driver-specific features"
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/src/types/driver.ts",
+          "operation": "create",
+          "description": "Define TypeScript types for driver verification including document types (license, vehicle registration), DriverApplication, and approval status. Reference the blob-storage component's ExternalBlob type for document storage."
+        },
+        {
+          "path": "frontend/src/components/DriverDocumentUpload.tsx",
+          "operation": "create",
+          "description": "Create component for drivers to upload verification documents using the blob-storage component. Use ExternalBlob.fromBytes for file uploads and withUploadProgress to show upload progress. Store multiple document types (license, vehicle registration). Verify the component's usage instructions before implementing."
+        },
+        {
+          "path": "frontend/src/components/DriverApprovalStatus.tsx",
+          "operation": "create",
+          "description": "Create component to display driver approval status using the user-approval component. Show pending/approved/rejected status and allow drivers to request approval using requestApproval(). Block access to driver features for non-approved drivers. Verify the component's usage instructions before implementing."
+        },
+        {
+          "path": "frontend/src/hooks/useDriverApproval.ts",
+          "operation": "create",
+          "description": "Create custom hooks for driver approval workflow: useIsCallerApproved, useRequestApproval. Integrate with user-approval component backend methods."
+        }
+      ]
+    },
+    {
+      "id": "REQ-3",
+      "summary": "Implement admin dashboard for driver approval management",
+      "acceptanceCriteria": [
+        "Admins can view list of all driver applications with their status",
+        "Admins can view uploaded verification documents for each driver",
+        "Admins can approve or reject driver applications",
+        "Admins can assign user roles",
+        "Dashboard is accessible only to admin users"
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/src/components/AdminDashboard.tsx",
+          "operation": "create",
+          "description": "Create admin dashboard component using the user-approval component. Display list of pending/approved/rejected drivers using listApprovals(). Include approval actions using setApproval(). Guard component with admin role check using authorization component. Verify the component's usage instructions before implementing."
+        },
+        {
+          "path": "frontend/src/components/AdminDriverReview.tsx",
+          "operation": "create",
+          "description": "Create component for admins to review individual driver applications. Display uploaded documents using blob-storage component's getDirectURL() for document preview. Show driver details and provide approve/reject actions."
+        },
+        {
+          "path": "frontend/src/components/AdminRoleManagement.tsx",
+          "operation": "create",
+          "description": "Create component for admins to view and assign user roles using authorization component methods (getCallerUserRole, assignCallerUserRole). Display user list with current roles."
+        },
+        {
+          "path": "frontend/src/hooks/useAdminApprovals.ts",
+          "operation": "create",
+          "description": "Create custom hooks for admin approval management: useListApprovals, useSetApproval. Integrate with user-approval component backend methods."
+        }
+      ]
+    },
+    {
+      "id": "REQ-4",
+      "summary": "Implement passenger ride request functionality",
+      "acceptanceCriteria": [
+        "Passengers can create ride requests with pickup and dropoff addresses",
+        "Passengers can view their ride request history",
+        "Passengers can see current ride request status",
+        "Only authenticated and approved passengers can create requests"
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/src/types/ride.ts",
+          "operation": "create",
+          "description": "Define TypeScript types for RideRequest including pickup/dropoff addresses, status (pending/accepted/completed/cancelled), passenger details, and assigned driver."
+        },
+        {
+          "path": "frontend/src/components/RideRequestForm.tsx",
+          "operation": "create",
+          "description": "Create form component for passengers to submit ride requests. Include fields for pickup address, dropoff address, and optional notes. Guard with authentication and approval checks using authorization and user-approval components."
+        },
+        {
+          "path": "frontend/src/components/PassengerRideHistory.tsx",
+          "operation": "create",
+          "description": "Create component to display passenger's ride history including past and current requests. Show ride status, addresses, and assigned driver information."
+        },
+        {
+          "path": "frontend/src/hooks/useRideRequests.ts",
+          "operation": "create",
+          "description": "Create custom hooks for ride request management: useCreateRideRequest, useGetPassengerRides, useGetRideStatus. Handle loading states and error handling."
+        }
+      ]
+    },
+    {
+      "id": "REQ-5",
+      "summary": "Implement driver ride management interface",
+      "acceptanceCriteria": [
+        "Drivers can view available ride requests",
+        "Drivers can accept ride requests",
+        "Drivers can view their accepted and completed rides",
+        "Drivers can update ride status (picked up, completed)",
+        "Only approved drivers can access driver features"
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/src/components/DriverAvailableRides.tsx",
+          "operation": "create",
+          "description": "Create component for drivers to view available ride requests. Display list of pending requests with passenger details and addresses. Provide accept action for each request. Guard with approval check using user-approval component."
+        },
+        {
+          "path": "frontend/src/components/DriverActiveRide.tsx",
+          "operation": "create",
+          "description": "Create component for drivers to manage their active ride. Show passenger information, pickup/dropoff addresses, and status update actions (picked up, completed)."
+        },
+        {
+          "path": "frontend/src/components/DriverRideHistory.tsx",
+          "operation": "create",
+          "description": "Create component to display driver's ride history including accepted and completed rides with passenger information and addresses."
+        },
+        {
+          "path": "frontend/src/hooks/useDriverRides.ts",
+          "operation": "create",
+          "description": "Create custom hooks for driver ride management: useGetAvailableRides, useAcceptRide, useUpdateRideStatus, useGetDriverRides. Handle loading states and error handling."
+        }
+      ]
+    },
+    {
+      "id": "REQ-6",
+      "summary": "Implement authentication and authorization UI with role-based access control",
+      "acceptanceCriteria": [
+        "Users can log in using Internet Identity",
+        "Logged out users see limited public information",
+        "Passengers see passenger-specific features after approval",
+        "Drivers see driver-specific features after approval",
+        "Admins have access to admin dashboard",
+        "Proper error handling for unauthorized access attempts"
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/src/components/LoginButton.tsx",
+          "operation": "create",
+          "description": "Create login/logout button component using the authorization component. Use useInternetIdentity hook for authentication. Clear query cache on logout as per component guidelines. Verify the component's usage instructions before implementing."
+        },
+        {
+          "path": "frontend/src/components/AuthGuard.tsx",
+          "operation": "create",
+          "description": "Create authentication guard component using authorization component. Block unauthenticated users from accessing protected routes. Show loading state during authentication check."
+        },
+        {
+          "path": "frontend/src/components/ApprovalGuard.tsx",
+          "operation": "create",
+          "description": "Create approval guard component using user-approval component. Block non-approved users from accessing main features. Show approval status and request approval option for pending users. Verify the component's usage instructions before implementing."
+        },
+        {
+          "path": "frontend/src/components/AdminGuard.tsx",
+          "operation": "create",
+          "description": "Create admin guard component using authorization component. Block non-admin users from accessing admin routes. Show access denied message for unauthorized users."
+        },
+        {
+          "path": "frontend/src/hooks/useAuth.ts",
+          "operation": "create",
+          "description": "Create custom hook to combine authentication state from useInternetIdentity with role and approval checks. Provide isAuthenticated, isAdmin, isApproved, and userRole states."
+        }
+      ]
+    },
+    {
+      "id": "REQ-7",
+      "summary": "Implement application routing and navigation",
+      "acceptanceCriteria": [
+        "Navigation changes based on user role and authentication status",
+        "Routes are properly protected with guards",
+        "Users can navigate between different sections of the app",
+        "Proper redirects for unauthorized access attempts"
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/src/App.tsx",
+          "operation": "modify",
+          "description": "Set up React Router with role-based routes. Include routes for passenger dashboard, driver dashboard, admin dashboard, and public landing page. Wrap protected routes with AuthGuard, ApprovalGuard, and AdminGuard components as appropriate."
+        },
+        {
+          "path": "frontend/src/components/Navigation.tsx",
+          "operation": "create",
+          "description": "Create navigation component that adapts based on user role (passenger/driver/admin). Include links to role-specific dashboards, profile, and logout. Show LoginButton for unauthenticated users. Display user name from profile instead of principal ID. Reference the hero image asset at frontend/public/assets/generated/hero.dim_1200x400.png for branding."
+        },
+        {
+          "path": "frontend/src/components/Layout.tsx",
+          "operation": "create",
+          "description": "Create layout component wrapping Navigation and main content area. Apply consistent styling across all pages. Reference the logo asset at frontend/public/assets/generated/logo.dim_200x200.png in the navigation header."
+        }
+      ]
+    },
+    {
+      "id": "REQ-8",
+      "summary": "Implement passenger dashboard with ride management",
+      "acceptanceCriteria": [
+        "Passengers can view their current ride status",
+        "Passengers can create new ride requests",
+        "Passengers can view their ride history",
+        "Dashboard shows approval status if not yet approved"
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/src/pages/PassengerDashboard.tsx",
+          "operation": "create",
+          "description": "Create passenger dashboard page integrating RideRequestForm, PassengerRideHistory, and current ride status. Show ApprovalGuard for non-approved users. Display welcome message using user profile name."
+        }
+      ]
+    },
+    {
+      "id": "REQ-9",
+      "summary": "Implement driver dashboard with ride management and approval status",
+      "acceptanceCriteria": [
+        "Drivers can view available ride requests",
+        "Drivers can manage their active ride",
+        "Drivers can view their ride history",
+        "Dashboard shows approval status and document upload for non-approved drivers"
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/src/pages/DriverDashboard.tsx",
+          "operation": "create",
+          "description": "Create driver dashboard page integrating DriverAvailableRides, DriverActiveRide, and DriverRideHistory. Show DriverApprovalStatus and DriverDocumentUpload for non-approved drivers. Display welcome message using user profile name. Reference the vehicle icons asset at frontend/public/assets/generated/vehicle-icons.dim_300x300.png for vehicle type selection."
+        }
+      ]
+    },
+    {
+      "id": "REQ-10",
+      "summary": "Implement admin dashboard with approval management",
+      "acceptanceCriteria": [
+        "Admins can view all driver applications",
+        "Admins can review driver documents and approve/reject applications",
+        "Admins can manage user roles",
+        "Dashboard is accessible only to admin users"
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/src/pages/AdminDashboardPage.tsx",
+          "operation": "create",
+          "description": "Create admin dashboard page integrating AdminDashboard, AdminDriverReview, and AdminRoleManagement components. Wrap with AdminGuard to restrict access. Display admin-specific navigation and statistics."
+        }
+      ]
+    },
+    {
+      "id": "REQ-11",
+      "summary": "Implement landing page for unauthenticated users",
+      "acceptanceCriteria": [
+        "Unauthenticated users see information about SafeRide Women",
+        "Landing page includes login option",
+        "Page explains the women-only ride-hailing service",
+        "Page includes call-to-action for both passengers and drivers"
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/src/pages/LandingPage.tsx",
+          "operation": "create",
+          "description": "Create landing page with hero section using the hero image asset at frontend/public/assets/generated/hero.dim_1200x400.png. Include information about SafeRide Women, benefits for passengers and drivers, and LoginButton. Show role selection guidance (passenger vs driver)."
+        }
+      ]
+    },
+    {
+      "id": "REQ-12",
+      "summary": "Implement theme and styling with SafeRide Women branding",
+      "acceptanceCriteria": [
+        "Application uses consistent color scheme and typography",
+        "Generated assets are integrated throughout the UI",
+        "Responsive design works on mobile and desktop",
+        "Tailwind CSS classes are used consistently"
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/src/index.css",
+          "operation": "modify",
+          "description": "Define SafeRide Women brand colors (using professional, trustworthy palette suitable for women-focused service), typography, and global styles. Set up CSS custom properties for consistent theming. Ensure responsive design utilities are available."
+        },
+        {
+          "path": "frontend/tailwind.config.js",
+          "operation": "modify",
+          "description": "Configure Tailwind theme with SafeRide Women brand colors, extend default theme with custom spacing and breakpoints for ride-hailing UI components. Add custom utilities for card layouts and status indicators."
+        }
+      ]
+    },
+    {
+      "id": "REQ-13",
+      "summary": "Implement error handling and loading states",
+      "acceptanceCriteria": [
+        "Loading states are shown during data fetching",
+        "Error messages are displayed clearly to users",
+        "Authorization errors show appropriate access denied messages",
+        "Network errors are handled gracefully"
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/src/components/ErrorBoundary.tsx",
+          "operation": "create",
+          "description": "Create error boundary component to catch and display React errors gracefully. Show user-friendly error messages and recovery options."
+        },
+        {
+          "path": "frontend/src/components/LoadingSpinner.tsx",
+          "operation": "create",
+          "description": "Create loading spinner component with consistent styling for use throughout the application during data fetching operations."
+        },
+        {
+          "path": "frontend/src/components/ErrorMessage.tsx",
+          "operation": "create",
+          "description": "Create error message component to display backend errors including authorization failures from Runtime.trap. Handle different error types (network, authorization, validation) with appropriate messaging."
+        },
+        {
+          "path": "frontend/src/utils/errorHandler.ts",
+          "operation": "create",
+          "description": "Create utility functions to parse and format backend error messages, especially authorization errors from the authorization and user-approval components. Provide user-friendly error messages."
+        }
+      ]
+    },
+    {
+      "id": "REQ-14",
+      "summary": "Wire routing and navigation to enable access to all application features",
+      "acceptanceCriteria": [
+        "All created pages and dashboards are accessible via routes",
+        "Navigation component links to all relevant pages based on user role",
+        "Guards are properly applied to protected routes",
+        "Users are redirected appropriately based on authentication and role"
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/src/App.tsx",
+          "operation": "modify",
+          "description": "Wire all created pages (LandingPage, PassengerDashboard, DriverDashboard, AdminDashboardPage) into the routing structure. Apply AuthGuard to authenticated routes, ApprovalGuard to passenger/driver features, and AdminGuard to admin routes. Set up proper redirect logic for unauthenticated users to LandingPage and authenticated users to role-appropriate dashboard."
+        },
+        {
+          "path": "frontend/src/components/Navigation.tsx",
+          "operation": "modify",
+          "description": "Wire navigation links to all routes based on user role. Show passenger dashboard link for approved passengers, driver dashboard link for approved drivers, admin dashboard link for admins, and profile link for all authenticated users. Ensure LoginButton is displayed for unauthenticated users."
+        },
+        {
+          "path": "frontend/src/components/Layout.tsx",
+          "operation": "modify",
+          "description": "Wrap the Layout component around all page content in App.tsx to ensure consistent Navigation display across all routes. Include the wired Navigation component and content outlet."
+        }
+      ]
+    }
+  ]
+}
